@@ -9,6 +9,9 @@ import {
 import { createHash } from 'node:crypto'
 await import('./ranks.mjs')
 const file = (p) => read(p, 'utf8')
+const cover = JSON.parse(file('assets/cover.json'))
+if (createHash('sha256').update(read('public/cover.webp')).digest('hex') !== cover.webpSHA256)
+  throw Error('封面文件已变动，请同步核实和更新 assets/cover.json 中的来源与许可。')
 const xml = file('ml/frontalcatface.xml')
 if (
   createHash('sha256').update(read('ml/frontalcatface.xml')).digest('hex') !==
@@ -72,7 +75,7 @@ write(
     '哈基软软 NekoCut · AGPL-3.0 · Corresponding source and model weights https://github.com/NyanodaX/NekoCut\nKenney Interface Sounds CC0 1.0\nhttps://kenney.nl/assets/interface-sounds\nclick_001, drop_001, glass_001 → 24 kHz mono PCM sprite\n',
     file('assets/Kenney.txt'),
     file('assets/Rank-Credits.txt'),
-    'Cover photo and Toy poster: Cat August 2010-4, Alvesgaspar, 2010. https://commons.wikimedia.org/wiki/File:Cat_August_2010-4.jpg\nScaled, encoded as WebP, cropped for display and typeset on poster. Photo and adaptations CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/\nInterface reference: https://github.com/Duoasa/Liquid-Glass-Design-Spec',
+    `Cover photo and Toy poster: ${cover.title}, ${cover.author}, ${cover.date}. ${cover.source}\nScaled, encoded as WebP, cropped for display and typeset on poster. Photo and adaptations ${cover.license} ${cover.licenseURL}\nInterface reference: https://github.com/Duoasa/Liquid-Glass-Design-Spec`,
     'OpenCV frontal cat face cascade, converted from XML into JSON\nhttps://github.com/opencv/opencv/blob/4.x/data/haarcascades/haarcascade_frontalcatface.xml',
     xml.split('-->')[0].split('<!--')[1],
     ...(existsSync('public/models/manifest.json')

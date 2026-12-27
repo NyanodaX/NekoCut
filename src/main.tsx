@@ -14,6 +14,7 @@ import {
   Check,
 } from 'lucide-react'
 import { useProject, type Project } from './useProject.ts'
+import cover from '../assets/cover.json'
 import { Rank } from './Score.tsx'
 import { Results } from './Results.tsx'
 import { connect, sound, play } from './platform.ts'
@@ -115,9 +116,16 @@ function Header({ home, reset }: { home: boolean; reset: () => void }) {
           </p>
           <small>
             原图仅在本机处理。只有主动保存时才会把成品交给浏览器或 B 站相册接口。音效来自 Kenney Interface
-            Sounds（CC0）。首页摄影为 Alvesgaspar 的 Cat August 2010-4，按 CC BY-SA 3.0
-            缩放与取景。等级图标由 Delapouite 和 Lorc 创作，来自 Game-icons.net（CC BY
-            3.0），已重新配色并组合字标。许可和来源可查阅 CREDITS.txt。
+            Sounds（CC0）。等级图标由 Delapouite 和 Lorc 创作，来自 Game-icons.net（CC BY
+            3.0），已改色并组合字标。
+          </small>
+          <small className="source-info">
+            首页与海报使用 {cover.author} 的《{cover.title}》。照片经缩放、转码、裁切和排版，改编版沿用{' '}
+            {cover.license}。
+            <br />
+            <span>{cover.source}</span>
+            <br />
+            <span>{cover.licenseURL}</span>
           </small>
           <small className="source-info">
             开源许可 AGPL-3.0　·　完整源码及模型
@@ -191,11 +199,6 @@ function Workspace({ p }: { p: Project }) {
             <span className="cover-title">
               <strong>哈基软软</strong>
               <span>你家猫是糯米团子，还是刚出炉的面包？</span>
-              <span className="tier-sample" aria-hidden="true">
-                {['A', 'S', 'SS', 'SSS'].map((grade) => (
-                  <Rank key={grade} grade={grade} />
-                ))}
-              </span>
             </span>
             <span className="select-area">
               <span className="lens choose">

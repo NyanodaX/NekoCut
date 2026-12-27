@@ -35,7 +35,7 @@
 
 ## 样本来源
 
-首页与投稿海报使用有署名授权的 Cat August 2010-4，沿用 CC BY-SA 3.0。其他样本和实测截图仅供本机验收。缓存 samples 目录保留原文件，qa 目录保留生成的缩放、拼合、旋转和裁剪样例。
+首页与投稿海报使用 Alvesgaspar 的 [Cat August 2010-4](https://commons.wikimedia.org/wiki/File:Cat_August_2010-4.jpg)，照片和改编海报沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。[封面记录](../assets/cover.json) 包含原图和 WebP 的 SHA-256。本次按宽 2280 像素等比缩小原图，使用 sharp 以质量 88 转成 WebP，内容与仓库一致。海报由同一张 WebP 居中裁切、叠加文字和品牌标识生成，附摄影者、作品名、改动、来源与许可。其他样本和实测截图仅供本机验收。缓存 samples 目录保留原文件，qa 目录保留生成的缩放、拼合、旋转和裁剪样例。
 
 - Wikimedia Commons 的 [Cat03](https://commons.wikimedia.org/wiki/File:Cat03.jpg)、[Cat August 2010-4](https://commons.wikimedia.org/wiki/File:Cat_August_2010-4.jpg)、[Cat November 2010-1a](https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg)。作者和许可见各自文件页。
 - [Cat poster 1](https://commons.wikimedia.org/wiki/File:Cat_poster_1.jpg) 来自 Alvesgaspar、Martin Bahmann、Hisashi、Von.grzanka、Dovenetel， [Teddy bear](https://commons.wikimedia.org/wiki/File:Teddy_bear.jpg) 来自 prawdapunk，均按 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 标注。

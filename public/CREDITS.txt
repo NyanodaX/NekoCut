@@ -36,7 +36,7 @@ SSS Crown, Lorc https://game-icons.net/1x1/lorc/crown.html
 Changes: colors, outlines, highlights, placement, and grade lettering. Four emblems packed into one atlas.
 
 
-Cover photo and Toy poster: Cat August 2010-4, Alvesgaspar, 2010. https://commons.wikimedia.org/wiki/File:Cat_August_2010-4.jpg
+Cover photo and Toy poster: Cat August 2010-4, Alvesgaspar, 2010-08. https://commons.wikimedia.org/wiki/File:Cat_August_2010-4.jpg
 Scaled, encoded as WebP, cropped for display and typeset on poster. Photo and adaptations CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
 Interface reference: https://github.com/Duoasa/Liquid-Glass-Design-Spec
 

@@ -92,7 +92,7 @@ write(out + '/包体检查.json', JSON.stringify(meta, null, 2))
 mkdirSync(out + '/投稿素材', { recursive: true })
 const path = out + '/投稿素材/'
 const art = 'data:image/webp;base64,' + read('public/cover.webp').toString('base64')
-const grades = 'data:image/png;base64,' + read('public/ranks.png').toString('base64')
+const cover = JSON.parse(read('assets/cover.json', 'utf8'))
 const icon = 'data:image/svg+xml;base64,' + read('public/mark.svg').toString('base64')
 const squareIcon =
   'data:image/svg+xml;base64,' +
@@ -107,12 +107,18 @@ try {
     main{position:relative;width:1200px;height:900px;background:#f3efff url("${art}") center/cover}
     h1{position:absolute;top:93px;left:78px;font-size:105px;letter-spacing:2px}
     strong{position:absolute;display:flex;align-items:center;gap:11px;top:45px;left:82px;font:800 34px 'Segoe UI';letter-spacing:-2px}
-    p{position:absolute;bottom:141px;left:0;width:100%;text-align:center;font-size:42px;font-weight:600}
-    small{position:absolute;bottom:18px;right:27px;color:#4a4662;font-size:17px}
-    aside{position:absolute;bottom:57px;left:0;width:100%;display:flex;justify-content:center;gap:18px}
-    aside i{height:60px;width:141.18px;background:url("${grades}") 0 0 / 400% 100%;filter:drop-shadow(0 2px 4px #43336633)}
-    aside i:nth-child(-n+2){margin-right:-54px}aside i:nth-child(3){margin-right:-22px}
-    </style><main><strong><img src="${icon}" width="48">NekoCut</strong><h1>哈基软软</h1><p>你家猫，是团子派还是面包派？</p><aside>${[0, 1, 2, 3].map((i) => '<i style="background-position:' + (i * 100) / 3 + '% center"></i>').join('')}</aside><small>Alvesgaspar · CC BY-SA 3.0　/　Game-icons.net · Lorc & Delapouite · CC BY 3.0</small></main></html>`)
+    p{position:absolute;bottom:125px;left:0;width:100%;text-align:center;font-size:42px;font-weight:600}
+    small{position:absolute;bottom:21px;left:0;width:100%;text-align:center;color:#4a4662;font:17px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+    </style><main><strong><img src="${icon}" width="48">NekoCut</strong><h1>哈基软软</h1><p>你家猫，是团子派还是面包派？</p><small>${cover.title} · ${cover.author}　/　裁切与排版 · ${cover.license}<br>${cover.source}　·　${cover.licenseURL}</small></main></html>`)
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.all([...document.images].map((img) => img.decode()))
+  })
+  assert.equal(
+    await page.locator('small').evaluate((e) => e.scrollWidth <= e.clientWidth && e.offsetHeight < 65),
+    true,
+    'Poster credit overflow',
+  )
   await page.screenshot({ path: path + 'poster.jpg', type: 'jpeg', quality: 94 })
   await page.setViewportSize({ width: 500, height: 500 })
   await page.setContent(

@@ -59,6 +59,8 @@ try {
   ]) {
     await page.setViewportSize({ width, height })
     await noOverflow()
+    assert.equal(await page.locator('.rank-medal:visible').count(), 0)
+    assert.equal(await page.locator('.cover-title .rank-medal').count(), 0)
     await shot('home-' + width)
   }
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'))
@@ -66,6 +68,14 @@ try {
   await noOverflow()
   await page.evaluate(() => (document.documentElement.style.fontSize = ''))
   await click('使用说明')
+  assert.equal(await page.locator('dialog .rank-medal:visible').count(), 4)
+  const help = await page.locator('dialog').innerText()
+  assert(
+    help.includes('https://commons.wikimedia.org/wiki/File:Cat_August_2010-4.jpg') &&
+      help.includes('https://creativecommons.org/licenses/by-sa/3.0/'),
+  )
+  assert(await page.locator('dialog').evaluate((e) => e.scrollWidth <= e.clientWidth))
+  await noOverflow()
   await page.keyboard.press('Escape')
   await click('音效')
   await click('音效')
@@ -265,6 +275,8 @@ try {
     }),
   )
   await page.goto(url + 'toy/')
+  await page.locator('.photo-cover').waitFor()
+  assert.equal(await page.locator('.rank-medal:visible').count(), 0)
   await upload('wide.jpg')
   await click('保存到相册')
   await waitText('已保存到相册')
