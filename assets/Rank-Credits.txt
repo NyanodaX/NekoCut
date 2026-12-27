@@ -1,0 +1,7 @@
+NekoCut rank graphics · Game-icons.net via @iconify-json/game-icons 1.2.4
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+A   Star medal, Delapouite https://game-icons.net/1x1/delapouite/star-medal.html
+S   Cut diamond, Lorc https://game-icons.net/1x1/lorc/cut-diamond.html
+SS  Laurel crown, Lorc https://game-icons.net/1x1/lorc/laurel-crown.html
+SSS Crown, Lorc https://game-icons.net/1x1/lorc/crown.html
+Changes: colors, outlines, highlights, placement, and grade lettering. Four emblems packed into one atlas.

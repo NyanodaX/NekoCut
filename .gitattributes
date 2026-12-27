@@ -1,0 +1,5 @@
+ml/frontalcatface.xml -text
+*.wav binary
+*.bin binary
+*.wasm binary
+*.pt binary

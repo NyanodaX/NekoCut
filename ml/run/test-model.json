@@ -1,0 +1,11 @@
+{
+  "best_checkpoint": "best.pt",
+  "split": "test",
+  "metrics": {
+    "metrics/precision(B)": 0.9830931853374709,
+    "metrics/recall(B)": 0.9777777777777777,
+    "metrics/mAP50(B)": 0.9949708209694933,
+    "metrics/mAP50-95(B)": 0.781088702177495,
+    "fitness": 0.781088702177495
+  }
+}

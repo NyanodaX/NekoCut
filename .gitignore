@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.pt
+*.onnx
+public/ort/
+.vite/
+
+!.gitattributes
+!ml/run/best.pt
+!ml/run/breed.pt

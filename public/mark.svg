@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="NekoCut">
+  <defs>
+    <linearGradient id="plum" x2=".8" y2="1">
+      <stop stop-color="#a487ff"/><stop offset=".52" stop-color="#7753eb"/><stop offset="1" stop-color="#5933c9"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="37" fill="url(#plum)"/>
+  <path fill="#fff" d="M20 72 23 30Q24 19 34 25L55 38Q64 36 73 38L94 25Q104 19 105 30L108 72C110 94 90 105 64 105S18 94 20 72Z"/>
+  <path d="M44 63v10m31-3 11-5m-11 5 11 4" fill="none" stroke="#5631bc" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="none" d="M54 82q4 8 10 1 6 7 10-1" stroke="#5631bc" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 81h6m51 0h6" stroke="#ff97bc" stroke-width="6" stroke-linecap="round"/>
+</svg>

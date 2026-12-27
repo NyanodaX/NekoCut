@@ -1,0 +1,96 @@
+{
+  "architecture": "YOLO11n",
+  "classes": [
+    "cat_head"
+  ],
+  "inputShape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "outputShape": [
+    1,
+    5,
+    8400
+  ],
+  "dtype": "float32",
+  "layout": "NCHW",
+  "color": "RGB",
+  "divisor": 255,
+  "pad": 114,
+  "resize": "letterbox-center",
+  "boxes": "cxcywh-pixels",
+  "scores": "activated",
+  "nms": false,
+  "input": "images",
+  "output": "output0",
+  "opset": 17,
+  "sha256": "876b05e89555538c5901c1c79efe99acbd4f7c5a8295dcaffbaeed883fbf927f",
+  "file": "cat-head.bin",
+  "version": "2.0.0",
+  "source": "Ultralytics YOLO11n (0ebbc80d) fine-tuned locally on Oxford-IIIT Pet head ROI. O. M. Parkhi, A. Vedaldi, A. Zisserman, C. V. Jawahar, Cats and Dogs, CVPR 2012. https://www.robots.ox.ac.uk/~vgg/data/pets/",
+  "license": "YOLO11n AGPL-3.0, Oxford-IIIT Pet CC BY-SA 4.0. See CREDITS.txt.",
+  "exporter": "ultralytics 8.4.262, onnx 1.24.0",
+  "context": {
+    "file": "animals.bin",
+    "sha256": "7d1c5937fb05de421ecb08f7b9224ed1aaf39da043eb5d939b834f80b2921401",
+    "architecture": "YOLO11n",
+    "classes": [
+      "cat",
+      "dog"
+    ],
+    "input": "images",
+    "output": "animals",
+    "inputShape": [
+      1,
+      3,
+      320,
+      320
+    ],
+    "outputShape": [
+      1,
+      6,
+      2100
+    ],
+    "dtype": "float32",
+    "opset": 17,
+    "source": "Ultralytics YOLO11n COCO 0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "license": "AGPL-3.0",
+    "format": "FP16 packed constants, FP32 computation. RGB NCHW /255, center pad 114, cxcywh and activated class scores, no NMS."
+  },
+  "breed": {
+    "file": "breed.bin",
+    "sha256": "fc738ca7dd5daa313e55f3ed9d439d832dacbbb495ff8bc4cf6247b0eed79ff3",
+    "classes": [
+      "Abyssinian",
+      "Bengal",
+      "Birman",
+      "Bombay",
+      "British_Shorthair",
+      "Egyptian_Mau",
+      "Maine_Coon",
+      "Persian",
+      "Ragdoll",
+      "Russian_Blue",
+      "Siamese",
+      "Sphynx"
+    ],
+    "input": "portrait",
+    "output": "logits",
+    "inputShape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "outputShape": [
+      1,
+      12
+    ],
+    "dtype": "float32",
+    "opset": 17,
+    "source": "Oxford-IIIT Pet cat heads; YOLO11n backbone with classification head. RGB NCHW /255",
+    "license": "AGPL-3.0"
+  }
+}

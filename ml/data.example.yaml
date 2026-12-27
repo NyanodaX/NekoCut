@@ -1,0 +1,6 @@
+# 请替换为有训练授权的绝对路径。空标签表示经过确认的负样本。
+path: D:/datasets/NekoCut
+train: images/train
+val: images/val
+test: images/test
+names: [cat_head]
